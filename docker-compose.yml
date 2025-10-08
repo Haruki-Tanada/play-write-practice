@@ -1,0 +1,22 @@
+services:
+  playwright-compare:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pw-compare
+    container_name: playwright-compare
+    working_dir: /app
+    volumes:
+      - ./tests:/app/tests
+      - ./playwright-report:/app/playwright-report
+      - ./test-results:/app/test-results
+      - ./playwright.config.js:/app/playwright.config.js
+    environment:
+      - CI=1
+    tty: true
+    stdin_open: true
+    command: >
+      sh -c "
+        npx playwright test --reporter=html
+      "
+
