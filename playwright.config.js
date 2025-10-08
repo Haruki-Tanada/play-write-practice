@@ -36,6 +36,10 @@ module.exports = defineConfig({
       name: 'B.LEAGUE_STAGING',
       use: { baseURL: 'http://staging.spaia.jp/basketball/bleague/' },
     },
+    {
+      name: 'B1.LEAGUE',
+      use: { baseURL: 'https://spaia.jp/basketball/bleague/b1' },
+    },
    ],
 });
 

@@ -13,9 +13,6 @@ RUN npm ci
 # ソースをコピー
 COPY . .
 
-# CI環境向け設定
-ENV CI=1
-
 # デフォルトコマンド：テスト実行＋HTMLレポート出力
 CMD ["npx", "playwright", "test", "--reporter=html"]
 
